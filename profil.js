@@ -113,7 +113,7 @@ const firebaseConfig = {
   
   })
   }else{
-    window.location.href = "../login.html"
+    window.location.href = "login/login.html"
   }
   
   })
