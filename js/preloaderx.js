@@ -13,6 +13,8 @@
       setTimeout(function () {
         $("#preloader").fadeOut(500, function () {
            $("#preloader").removeClass("loading");
+           var something = document.getElementById("something");
+           something.click()
         });
       }, 500);
     });

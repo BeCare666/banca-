@@ -17,3 +17,15 @@
     }, 500);
   });
 })(jQuery);*/}
+
+(function ($) {
+  "use strict";
+  $(window).on("load", function () {
+    setTimeout(function () {
+      $("#preloader").fadeOut(500, function () {
+         var something = document.getElementById("something");
+         something.click()
+      });
+    }, 500);
+  });
+})(jQuery);
