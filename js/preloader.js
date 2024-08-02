@@ -13,6 +13,27 @@
     setTimeout(function () {
       $("#preloader").fadeOut(500, function () {
          $("#preloader").removeClass("loading");
+             const welcomw = localStorage.getItem("welcomx")
+              if(!welcomw){
+              var welcom = "QSDLKFJKSLFKJFKJ"
+              localStorage.setItem("welcomx", welcom)
+              Swal.fire({
+                title: "Welcom in your online Bank.",
+                imageWidth: 400,
+                imageHeight: 300,
+                imageAlt: "Custom image",
+                color: "#716add",
+                imageUrl: "https://www.enquete-debat.fr/wp-content/uploads/2019/12/Avis-banque-en-ligne.jpeg",
+                backdrop: `
+                  rgba(0,0,123,0.4)
+                `,
+                showConfirmButton: false,
+                timer: 6000
+              });
+              setTimeout(()=>{
+                  location.reload()
+              },6000)
+              }
       });
     }, 500);
   });
