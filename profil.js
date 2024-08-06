@@ -117,7 +117,10 @@ const firebaseConfig = {
   }
   
   })
-
+  const welcomLoa = localStorage.getItem("welcomLoa")
+  if(welcomLoa){
+    window.location.href = `account.html`
+  }
       //function to generate affilition link linkInputxx
       const linkInput = document.getElementById('linkInput');
       const retirer_votre_gain = document.getElementById('Retirer_votre_gain');

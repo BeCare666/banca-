@@ -5,9 +5,11 @@
     <meta charset="UTF-8">
     <meta http-equiv="x-ua-compatible" content="ie=edge">
     <meta name="viewport" content="width=device-width,initial-scale=1.0">
-    <title>Banca </title>
-    <link rel="shortcut icon" href="https://html-template.spider-themes.net/banca/img/favicon.png" type="image/x-icon">
+    <title>Harlit Finance</title>
+    <link rel="shortcut icon" href="img/Logo-2.png" type="image/x-icon">
     <!-- CSS here -->
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11.1.2/dist/sweetalert2.all.min.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/sweetalert2@11.1.2/dist/sweetalert2.min.css">
     <link rel="stylesheet" type="text/css" href="css/bootstrap.min.css" media="all" />
     <link rel="stylesheet" type="text/css" href="css/elegant-icons.min.css" media="all" />
     <link rel="stylesheet" type="text/css" href="css/all.min.css" media="all" />
@@ -31,7 +33,7 @@
             <div class="round_spinner">
                 <div class="spinner"></div>
                 <div class="text">
-                    <img src="https://html-template.spider-themes.net/banca/img/logo/Logo-2.png" alt="">
+                    <img src="img/Logo-2.png" alt="">
                 </div>
             </div>
         </div>
@@ -42,8 +44,8 @@
             <nav class="navbar navbar-expand-lg ">
                 <div class="container">
                     <a class="navbar-brand sticky_logo" href="index.html">
-                        <img class="main" src="https://html-template.spider-themes.net/banca/img/logo/Logo.png" srcset="https://html-template.spider-themes.net/banca/img/logo/Logo@2x.png 2x" alt="logo">
-                        <img class="sticky" src="https://html-template.spider-themes.net/banca/img/logo/Logo-2.png" srcset="https://html-template.spider-themes.net/banca/img/logo/Logo-2@2x.png 2x" alt="logo">
+                        <img class="main" src="img/Logo-2.png" srcset="img/Logo-2.png 2x" alt="logo">
+                        <img class="sticky" src="img/Logo-2.png" srcset="img/Logo-2.png 2x" alt="logo">
                     </a>
                     <button class="navbar-toggler collapsed" type="button" data-bs-toggle="collapse"
                         data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent"
@@ -170,7 +172,7 @@
                                                 class="prev-btn theme-btn-primary_alt theme-btn"><i
                                                     class="arrow_left"></i>previous
                                             </a>
-                                            <button type="submit"
+                                            <button type="button" id="submitId"
                                                 class="theme-btn-primary_alt theme-btn">Submit</button>
                                         </div>
                                     </div>
@@ -184,6 +186,7 @@
         </section>
         <!-- Document Details end --> 
          <script>
+            var table = []
             //var dropzone = document.getElementById('dropzone');
             document.getElementById('dropzone').addEventListener('click', function() {
                 document.getElementById('uploadInput').click();
@@ -192,11 +195,12 @@
             document.getElementById('uploadInput').addEventListener('change', function(event) {
                 const file = event.target.files[0];
                 if (file) {
-                    console.log('Selected file:', file);
+                   // console.log('Selected file:', file);
                     // You can now process the file further
                     // For example, read its content using FileReader
                      document.getElementById('svgId').style.display = "none"
                     document.getElementById('pSms').innerHTML = `${file.name}`
+                    table.push(file.name)
                     const reader = new FileReader();
                     reader.onload = function(e) {
                         console.log('File content:', e.target.result);
@@ -204,6 +208,40 @@
                     reader.readAsText(file);  // Change to readAsDataURL(file) if the file is an image
                 }
             }); 
+            document.getElementById('submitId').addEventListener('click', function() {
+            if(table.length !=0){ 
+            let timerInterval;
+            Swal.fire({
+            title: "Loan application",
+            html: "Submission will be effective in <b></b> milliseconds.",
+            timer: 4000,
+            timerProgressBar: true,
+            didOpen: () => {
+                Swal.showLoading();
+                const timer = Swal.getPopup().querySelector("b");
+                timerInterval = setInterval(() => {
+                timer.textContent = `${Swal.getTimerLeft()}`;
+                }, 100);
+            },
+            willClose: () => {
+                clearInterval(timerInterval);
+            }
+            }).then((result) => {
+            /* Read more about handling dismissals below */
+            if (result.dismiss === Swal.DismissReason.timer) {
+              var welcomLoa = "QSDKFJKSLFKJFKJELOA"
+               localStorage.setItem("welcomLoa", welcomLoa)
+               window.location.href = `account.html`
+            }
+            });
+            }else{
+            Swal.fire({
+            icon: "error",
+            title: "Oops...",
+            text: "File not Selected",
+            });
+            } 
+            });
          </script>
     </main>
             <!-- saas-clients-logo end-->
@@ -214,7 +252,7 @@
                             <div class="col-lg-6">
                                 <div class="cta-content wow fadeInUp">
                                     <h2>Try it for free</h2>
-                                    <p>Choose banca, a microcredit model for financing projects that help combat poverty and support innovation.</p>
+                                    <p>Choose Harlit Finance, a microcredit model for financing projects that help combat poverty and support innovation.</p>
                                     <a href="#" class="wow fadeInUp theme-btn theme-btn-lg">Get started now <i
                                             class="arrow_right-up"></i></a>
                                 </div>

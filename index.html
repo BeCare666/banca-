@@ -6,9 +6,11 @@
     <meta charset="UTF-8">
     <meta http-equiv="x-ua-compatible" content="ie=edge">
     <meta name="viewport" content="width=device-width,initial-scale=1.0">
-    <title>Banca </title>
+    <title>Harlit Finance</title>
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/sweetalert2@11.1.2/dist/sweetalert2.min.css">
-    <link rel="shortcut icon" href="https://html-template.spider-themes.net/banca/img/favicon.png" type="image/x-icon">
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11.1.2/dist/sweetalert2.all.min.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/sweetalert2@11.1.2/dist/sweetalert2.min.css">
+    <link rel="shortcut icon" href="img/Logo-2.png" type="image/x-icon">
     <!-- CSS here -->
     <link rel="stylesheet" type="text/css" href="css/bootstrap.min.css" media="all" />
     <link rel="stylesheet" type="text/css" href="css/elegant-icons.min.css" media="all" />
@@ -44,8 +46,8 @@
             <nav class="navbar navbar-expand-lg ">
                 <div class="container">
                     <a class="navbar-brand sticky_logo" href="index.html">
-                        <img class="main" src="https://html-template.spider-themes.net/banca/img/logo/Logo.png" srcset="https://html-template.spider-themes.net/banca/img/logo/Logo@2x.png 2x" alt="logo">
-                        <img class="sticky" src="img/Logo-2.png" srcset="https://html-template.spider-themes.net/banca/img/logo/Logo-2@2x.png 2x" alt="logo">
+                        <img class="main" src="img/Logo-2.png" srcset="img/Logo-2.png 2x" alt="logo">
+                        <img class="sticky" src="img/Logo-2.png" srcset="img/Logo-2.png 2x" alt="logo">
                     </a>
                     <button class="navbar-toggler collapsed" type="button" data-bs-toggle="collapse"
                         data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent"
@@ -104,7 +106,7 @@
                     <div class="col-lg-6">
                         <div class="bank-banner-content">
                             <h1 class="wow fadeInUp" data-wow-delay="0.3s">Your <span class="underline-shape">Loan</span> made easier.</h1>
-                            <p class="wow fadeInUp" data-wow-delay="0.4s">Banca, ideal for those who want to make a difference while lending small amounts of money. 
+                            <p class="wow fadeInUp" data-wow-delay="0.4s">Harlit Finance, ideal for those who want to make a difference while lending small amounts of money. 
                               Our microcredit model gives many people access to opportunities they wouldn't otherwise have had.</p>
                             <div class="d-flex flex-column flex-sm-row mt-25 subscribe-field wow fadeInUp" data-wow-delay="0.6s">
                                 <a href="./loan-details.html"><button class="input-append theme-btn theme-btn-lg ms-sm-2">Apply for a loan</button></a>
@@ -153,7 +155,7 @@
             <div class="container">
               <div class="section-title bank-section-title mb-80">
                 <span class="short-title-2">About-us</span>
-                <h5><span class="underline-shape">Banca</span>  is a non-profit organization that enables people to make loans to entrepreneurs and students around the world.</h5>
+                <h5><span class="underline-shape">Harlit Finance</span>  is a non-profit organization that enables people to make loans to entrepreneurs and students around the world.</h5>
             </div>
                 <div class="row">
                     <div class="col-lg-4 col-md-4">
@@ -180,7 +182,7 @@
                                 <img src="https://html-template.spider-themes.net/banca/img/bank/sheld-icon.png" alt="">
                             </div>
                             <h3>Transparency</h3>
-                            <p>Banca offers full transparency on how funds are used</p>
+                            <p>Harlit Financeoffers full transparency on how funds are used</p>
                         </div>
                     </div>
                 </div>
@@ -613,7 +615,7 @@
                         <div class="col-lg-6">
                             <div class="cta-content wow fadeInUp">
                                 <h2>Try it for free</h2>
-                                <p>Choose banca, a microcredit model for financing projects that help combat poverty and support innovation.</p>
+                                <p>Choose Harlit Finance, a microcredit model for financing projects that help combat poverty and support innovation.</p>
                                 <a href="#" class="wow fadeInUp theme-btn theme-btn-lg">Get started now <i
                                         class="arrow_right-up"></i></a>
                             </div>
@@ -653,11 +655,56 @@
             </div>
         </footer>
         <!-- footer end -->
-
         <!-- Back to top button -->
         <a id="back-to-top" title="Back to Top"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="blue" class="bi bi-arrow-up-circle" viewBox="0 0 16 16">
         <path fill-rule="evenodd" d="M1 8a7 7 0 1 0 14 0A7 7 0 0 0 1 8m15 0A8 8 0 1 1 0 8a8 8 0 0 1 16 0m-7.5 3.5a.5.5 0 0 1-1 0V5.707L5.354 7.854a.5.5 0 1 1-.708-.708l3-3a.5.5 0 0 1 .708 0l3 3a.5.5 0 0 1-.708.708L8.5 5.707z"/>
         </svg></a>
+        <script>
+            function email(){
+                const welcomEmail = localStorage.getItem("welcomEmail")
+                if(welcomEmail){
+                Swal.fire({
+                html: `
+                    <input id="emailInput" class="form-control form-control-lg" type="email" placeholder="Put your email address">`,
+                imageUrl: "https://unsplash.it/400/200",
+                imageWidth: 400,
+                allowOutsideClick: false,
+                imageHeight: 200,
+                confirmButtonText: "Submit",
+                imageAlt: "Custom image",
+                preConfirm: () => {
+                    const email = document.getElementById('emailInput').value;
+                    if (!email || !validateEmail(email)) {
+                    Swal.showValidationMessage('Please enter a valid email address.');
+                    return false;
+                    }
+                    return email;
+                }
+                }).then((result) => {
+                if (result.isConfirmed) {
+                    const email = result.value;
+                    console.log("Email submitted:", email);
+                    Swal.fire({
+                    position: "top-end",
+                    icon: "success",
+                    title: "Your Email has been saved",
+                    showConfirmButton: false,
+                    timer: 2000
+                    });
+                    setTimeout(()=>{
+                        localStorage.removeItem('welcomEmail')
+                        window.location.reload(); 
+                    }, 2000)
+                }
+                });
+
+                function validateEmail(email) {
+                const re = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+                return re.test(email);
+                }
+            }
+            }email()
+        </script>
         <!-- JS here -->
         <script type="text/javascript" src="js/jquery-3.6.0.min.js"></script>
         <script type="text/javascript" src="js/preloaderx.js"></script>

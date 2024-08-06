@@ -1066,7 +1066,14 @@ input::-webkit-inner-spin-button {
   margin: 5% 0 1% 0;
   padding: 0;
 }
-
+.round_spinner img {
+  max-width: 150px;
+} 
+@media (max-width: 576px) {
+  .round_spinner img {
+    max-width: 100px;
+  } 
+}
 #preloader p {
   color: var(--p_color);
   display: block;
@@ -1172,6 +1179,10 @@ header .header-top .header-info-right ul li i {
   right: 0;
   top: 0;
   transition: all 0.2s, top 0.4s linear;
+}
+.sticky_logo img {
+  max-width: 80px;
+  border-radius: 5px;
 }
 .header-menu.navbar_fixed .navbar .sticky_logo .main {
   display: none;

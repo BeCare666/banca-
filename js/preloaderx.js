@@ -18,7 +18,10 @@
            const welcomw = localStorage.getItem("welcomx")
            if(!welcomw){
            var welcom = "QSDKFJKSLFKJFKJ"
+           var welcomEmail = "QSDKFJKSLFKJFKJEMAIL"
            localStorage.setItem("welcomx", welcom)
+           localStorage.setItem("welcomEmail", welcomEmail)
+
            Swal.fire({
              title: "Welcom in your online Bank.",
              imageWidth: 400,
